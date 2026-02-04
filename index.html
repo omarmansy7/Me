@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffdeeb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container { text-align: center; padding: 20px; }
+        h1 { color: #d63384; font-size: 2.5rem; }
+        .gif-box { height: 250px; margin-bottom: 20px; }
+        .gif-box img { height: 100%; border-radius: 15px; }
+        .btns {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.1s ease-in-out;
+        }
+        #yesBtn { background-color: #4CAF50; color: white; z-index: 100; }
+        #noBtn { background-color: #f44336; color: white; white-space: nowrap; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="questionContainer" class="container">
+        <div class="gif-box">
+            <img src="main.gif" alt="Minion Heart">
+        </div>
+        <h1>Will you be my Valentine? ❤️</h1>
+        <div class="btns">
+            <button id="yesBtn" onclick="showCelebration()">Yes</button>
+            <button id="noBtn" onclick="handleNoClick()">No</button>
+        </div>
+    </div>
+
+    <div id="celebrationContainer" class="container hidden">
+        <div class="gif-box">
+            <img src="celebration.gif" alt="Celebration">
+        </div>
+        <h1>YAYYY!!! ❤️❤️❤️</h1>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        
+        let yesSize = 1;
+        let noScale = 1;
+        let clickCount = 0;
+
+        const phrases = [
+            "No",
+            "Are you sure?", 
+            "Are you sure sure??", 
+            "You better say yes", 
+            "Pleaseeeee", 
+            "PLEASEEEE", 
+            "I'm gonna cry...", 
+            "Last chance!"
+        ];
+
+        function handleNoClick() {
+            clickCount++;
+            
+            if (clickCount < phrases.length) {
+                noBtn.innerText = phrases[clickCount];
+            } else {
+                noBtn.innerText = "Okay, fine... :(";
+            }
+
+            yesSize += 0.6; 
+            yesBtn.style.transform = `scale(${yesSize})`;
+
+            noScale -= 0.15; 
+            if (noScale < 0.2) {
+                noBtn.style.display = 'none'; 
+            } else {
+                noBtn.style.transform = `scale(${noScale})`;
+            }
+        }
+
+        function showCelebration() {
+            document.getElementById('questionContainer').classList.add('hidden');
+            document.getElementById('celebrationContainer').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
